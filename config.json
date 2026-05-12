@@ -1,0 +1,58 @@
+{
+  "profile": {
+    "name": "Pohzinho",
+    "bio": "Desenvolvedor de software e criador de conteúdo. Se inscreva no canal para acompanhar minhas lives e tutoriais de programação!",
+    "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=Pohzinho"
+  },
+  "theme": {
+    "backgroundColor": "#121212",
+    "textColor": "#ffffff"
+  },
+  "live": {
+    "title": "Codando e batendo papo - Vanilla JS",
+    "youtubeId": "4xDzrJKXOOY"
+  },
+  "videos": [
+    {
+      "id": "vid1",
+      "title": "Criando Portfólio do Zero com HTML/CSS",
+      "thumbnail": "assets/html_css_thumbnail.png"
+    },
+    {
+      "id": "vid2",
+      "title": "Dicas de JavaScript Vanilla",
+      "thumbnail": "assets/js_tips_thumbnail.png"
+    },
+    {
+      "id": "vid3",
+      "title": "Review do meu Setup de Programação",
+      "thumbnail": "assets/setup_review_thumbnail.png"
+    }
+  ],
+  "mockChat": [
+    {
+      "user": "ArtLover99",
+      "message": "This looks amazing!"
+    },
+    {
+      "user": "GamerDude",
+      "message": "What brush are you using?"
+    },
+    {
+      "user": "PixelQueen",
+      "message": "Hello stream!!"
+    },
+    {
+      "user": "CodeNinja",
+      "message": "POG"
+    },
+    {
+      "user": "Sketchy",
+      "message": "Love the colors"
+    },
+    {
+      "user": "AnonUser",
+      "message": "Can you draw a cat?"
+    }
+  ]
+}

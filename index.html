@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamerHub Showcase</title>
+    <!-- CSS Loading Order defined by spec -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/var.css">
+    <link rel="stylesheet" href="css/skin.css">
+    <!-- Scripts -->
+    <script type="module" src="js/main.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">StreamerHub</div>
+        <nav class="main-nav" id="mainNav">
+            <a href="#" data-view="home" class="active">Home</a>
+            <a href="#" data-view="sobre">Sobre</a>
+            <a href="#" data-view="videos">Vídeos</a>
+            <a href="#" data-view="contato">Contato</a>
+        </nav>
+        <div class="theme-controls">
+            <label for="bgColorPicker">Fundo:</label>
+            <input type="color" id="bgColorPicker" value="#121212" title="Mudar cor de fundo">
+            
+            <label for="textColorPicker">Texto:</label>
+            <input type="color" id="textColorPicker" value="#ffffff" title="Mudar cor do texto">
+        </div>
+    </header>
+
+    <main id="appContainer" class="layout-container">
+        <!-- Main Player Area -->
+        <section class="live-section">
+            <div class="player-container">
+                <!-- O ID do vídeo é configurado no config.json -->
+                <iframe id="youtubePlayer" class="stream-iframe" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <div class="stream-info">
+                    <img id="avatar" src="" alt="Avatar" class="avatar">
+                    <div class="info-text">
+                        <h1 id="streamerName">Carregando...</h1>
+                        <p id="streamTitle">Carregando título...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Views Container -->
+        <section class="dynamic-view-area">
+            
+            <!-- Home View (Chat) -->
+            <aside id="view-home" class="view-section chat-section">
+                <div class="chat-header">Chat ao Vivo</div>
+                <div id="chatMessages" class="chat-messages">
+                    <!-- Messages injected here -->
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" placeholder="Envie uma mensagem (mock)..." disabled>
+                    <button disabled>Enviar</button>
+                </div>
+            </aside>
+
+            <!-- Sobre View -->
+            <div id="view-sobre" class="view-section about-section hidden">
+                <h2>Sobre Mim</h2>
+                <p id="bioText">Carregando bio...</p>
+            </div>
+
+            <!-- Videos View -->
+            <div id="view-videos" class="view-section gallery-section hidden">
+                <h2>Vídeos Recentes</h2>
+                <div id="videoGallery" class="video-grid">
+                    <!-- Video cards injected here -->
+                </div>
+            </div>
+
+            <!-- Contato View -->
+            <div id="view-contato" class="view-section contact-section hidden">
+                <h2>Contato</h2>
+                <div class="contact-card">
+                    <p>Conheça meu trabalho e assista minhas lives e tutorias no YouTube!</p>
+                    <a href="https://www.youtube.com/@pohzinho" target="_blank" rel="noopener noreferrer" class="youtube-btn">
+                        Canal no YouTube (@pohzinho)
+                    </a>
+                </div>
+            </div>
+            
+        </section>
+    </main>
+</body>
+</html>
