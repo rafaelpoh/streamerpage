@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +12,7 @@
     <!-- Scripts -->
     <script type="module" src="js/main.js" defer></script>
 </head>
+
 <body>
     <header class="header">
         <div class="logo">StreamerHub</div>
@@ -23,7 +25,7 @@
         <div class="theme-controls">
             <label for="bgColorPicker">Fundo:</label>
             <input type="color" id="bgColorPicker" value="#121212" title="Mudar cor de fundo">
-            
+
             <label for="textColorPicker">Texto:</label>
             <input type="color" id="textColorPicker" value="#ffffff" title="Mudar cor do texto">
         </div>
@@ -34,7 +36,9 @@
         <section class="live-section">
             <div class="player-container">
                 <!-- O ID do vídeo é configurado no config.json -->
-                <iframe id="youtubePlayer" class="stream-iframe" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <iframe id="youtubePlayer" class="stream-iframe" src="" title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
                 <div class="stream-info">
                     <img id="avatar" src="" alt="Avatar" class="avatar">
                     <div class="info-text">
@@ -47,7 +51,7 @@
 
         <!-- Dynamic Views Container -->
         <section class="dynamic-view-area">
-            
+
             <!-- Home View (Chat) -->
             <aside id="view-home" class="view-section chat-section">
                 <div class="chat-header">Chat ao Vivo</div>
@@ -78,14 +82,16 @@
             <div id="view-contato" class="view-section contact-section hidden">
                 <h2>Contato</h2>
                 <div class="contact-card">
-                    <p>Conheça meu trabalho e assista minhas lives e tutorias no YouTube!</p>
-                    <a href="https://www.youtube.com/@pohzinho" target="_blank" rel="noopener noreferrer" class="youtube-btn">
-                        Canal no YouTube (@pohzinho)
+                    <p>Conheça meu trabalho e veja meu portfólio!</p>
+                    <a href="https://rafaelpoh.github.io/Portfolio/" target="_blank" rel="noopener noreferrer"
+                        class="youtube-btn">
+                        Portfólio
                     </a>
                 </div>
             </div>
-            
+
         </section>
     </main>
 </body>
+
 </html>
