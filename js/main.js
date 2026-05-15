@@ -11,6 +11,7 @@ async function init() {
 
         setupThemeControls();
         setupNavigation();
+        setupMobileMenu();
         renderProfileInfo();
         renderGallery();
         startMockChat();
@@ -62,7 +63,38 @@ function setupNavigation() {
         // Update active class on nav
         navMenu.querySelectorAll('a').forEach(a => a.classList.remove('active'));
         link.classList.add('active');
+
+        // Close mobile menu if open
+        closeMobileMenu();
     });
+}
+
+// Mobile Menu Toggle Logic
+function setupMobileMenu() {
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('mainNav');
+    const menuOverlay = document.getElementById('menuOverlay');
+
+    const toggleMenu = () => {
+        const isOpen = menuToggle.classList.toggle('active');
+        navMenu.classList.toggle('active', isOpen);
+        menuOverlay.classList.toggle('active', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    };
+
+    menuToggle.addEventListener('click', toggleMenu);
+    menuOverlay.addEventListener('click', toggleMenu);
+}
+
+function closeMobileMenu() {
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('mainNav');
+    const menuOverlay = document.getElementById('menuOverlay');
+
+    menuToggle.classList.remove('active');
+    navMenu.classList.remove('active');
+    menuOverlay.classList.remove('active');
+    document.body.style.overflow = '';
 }
 
 // Switch between views

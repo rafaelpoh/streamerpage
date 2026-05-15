@@ -9,18 +9,27 @@
   --border-color: rgba(255, 255, 255, 0.1);
   --chat-bg: rgba(0, 0, 0, 0.3);
   --chat-user-color: #ffaa00;
+  --drawer-bg: #1a1a1a;
   
   /* Typography */
   --font-family: 'Inter', system-ui, -apple-system, sans-serif;
   
   /* Layout & Spacing */
+  --spacing-xs: 0.25rem;
   --spacing-sm: 0.5rem;
   --spacing-md: 1rem;
   --spacing-lg: 2rem;
   --border-radius: 12px;
   --border-radius-sm: 6px;
   
+  /* Breakpoints */
+  --breakpoint-mobile: 768px;
+  --breakpoint-tablet: 1024px;
+
   /* Utilities */
   --transition-speed: 0.2s;
   --header-height: 70px;
+  --z-index-header: 100;
+  --z-index-overlay: 150;
+  --z-index-menu: 200;
 }

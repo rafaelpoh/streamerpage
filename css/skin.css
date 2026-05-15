@@ -10,18 +10,41 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 var(--spacing-lg);
+  padding: 0 var(--spacing-md);
   background-color: var(--surface-color);
   border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: var(--z-index-header);
   backdrop-filter: blur(10px);
 }
 
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-sm);
+  z-index: var(--z-index-menu);
+}
+
+.menu-toggle span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  background-color: var(--text-color);
+  transition: var(--transition-speed);
+}
+
+.menu-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+.menu-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
 .main-nav {
   display: flex;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
 }
 
 .main-nav a {
@@ -29,6 +52,7 @@ body {
   padding: var(--spacing-sm) var(--spacing-md);
   border-radius: var(--border-radius-sm);
   transition: background-color var(--transition-speed), color var(--transition-speed);
+  white-space: nowrap;
 }
 
 .main-nav a:hover, .main-nav a.active {
@@ -41,16 +65,23 @@ body {
 }
 
 .logo {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: bold;
   color: var(--primary-accent);
+  flex-shrink: 0;
 }
 
 .theme-controls {
   display: flex;
   align-items: center;
-  gap: var(--spacing-sm);
-  font-size: 0.9rem;
+  gap: var(--spacing-md);
+  font-size: 0.8rem;
+}
+
+.picker-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
 }
 
 .theme-controls input[type="color"] {
@@ -74,9 +105,15 @@ body {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--spacing-md);
-  padding: var(--spacing-md);
+  padding: var(--spacing-sm);
   max-width: 1400px;
   margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .layout-container {
+    padding: var(--spacing-md);
+  }
 }
 
 @media (min-width: 1024px) {
@@ -248,8 +285,14 @@ body {
 
 .video-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: var(--spacing-md);
+}
+
+@media (min-width: 480px) {
+  .video-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
 }
 
 .video-card {
@@ -318,4 +361,96 @@ body {
 .youtube-btn:hover {
   background-color: #cc0000;
   transform: translateY(-2px);
+}
+
+/* Mobile Responsiveness Overrides */
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: var(--z-index-overlay);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-speed);
+  backdrop-filter: blur(4px);
+}
+
+.menu-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (max-width: 768px) {
+  .header {
+    z-index: var(--z-index-menu);
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .main-nav {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 280px;
+    height: 100vh;
+    background-color: var(--drawer-bg);
+    flex-direction: column;
+    padding: calc(var(--header-height) + 2rem) 1.5rem;
+    z-index: var(--z-index-menu);
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-right: 1px solid var(--border-color);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+  }
+
+  .main-nav.active {
+    left: 0;
+  }
+
+  .main-nav a {
+    font-size: 1.2rem;
+    padding: 1rem;
+    width: 100%;
+  }
+
+  .theme-controls {
+    gap: var(--spacing-sm);
+  }
+
+  .theme-controls label {
+    display: none;
+  }
+
+  .info-text h1 {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 0 var(--spacing-sm);
+  }
+
+  .logo {
+    font-size: 1rem;
+  }
+
+  .theme-controls {
+    gap: var(--spacing-xs);
+  }
+
+  .stream-info {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-sm);
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+  }
 }

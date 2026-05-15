@@ -15,6 +15,11 @@
 
 <body>
     <header class="header">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
         <div class="logo">StreamerHub</div>
         <nav class="main-nav" id="mainNav">
             <a href="#" data-view="home" class="active">Home</a>
@@ -23,13 +28,17 @@
             <a href="#" data-view="contato">Contato</a>
         </nav>
         <div class="theme-controls">
-            <label for="bgColorPicker">Fundo:</label>
-            <input type="color" id="bgColorPicker" value="#121212" title="Mudar cor de fundo">
-
-            <label for="textColorPicker">Texto:</label>
-            <input type="color" id="textColorPicker" value="#ffffff" title="Mudar cor do texto">
+            <div class="picker-group">
+                <label for="bgColorPicker">Fundo:</label>
+                <input type="color" id="bgColorPicker" value="#121212" title="Mudar cor de fundo">
+            </div>
+            <div class="picker-group">
+                <label for="textColorPicker">Texto:</label>
+                <input type="color" id="textColorPicker" value="#ffffff" title="Mudar cor do texto">
+            </div>
         </div>
     </header>
+    <div class="menu-overlay" id="menuOverlay"></div>
 
     <main id="appContainer" class="layout-container">
         <!-- Main Player Area -->
